@@ -591,9 +591,13 @@ function confetti(){
 }
 
 /* ---------- buttons ---------- */
+function track(name){
+  try { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: "Magic e Express Test - " + name, title: name, event: true}); } catch(e){}
+}
 function startRound(lv){
   if(typeof lv === "number") level = lv;
   if(!activeFams().length) return;
+  track("Level " + LEVELS[level].n + " - " + LEVELS[level].name);
   $("lvChip").textContent = "Level " + LEVELS[level].n;
   $("lvChip").style.setProperty("--lc", LEVELS[level].c);
   unlockAudio(); sfx.click();
